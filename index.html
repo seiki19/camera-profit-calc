@@ -1,86 +1,30 @@
 <!DOCTYPE html>
-<html lang="ja">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
-  <meta name="apple-mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="利益計算">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css">
-  <title>カメラ仕入れ 利益計算</title>
-</head>
+<html lang="ja"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153c35"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="利益計算"><link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="css/style.css"><title>カメラ仕入れ 利益計算｜米国DDP対応</title></head>
 <body>
-  <header class="app-header">
-    <h1>📷 利益計算</h1>
-    <nav class="nav">
-      <a class="nav-link" href="history.html" aria-label="履歴">📜</a>
-      <a class="nav-link" href="settings.html" aria-label="設定">⚙️</a>
-    </nav>
-  </header>
-
-  <main class="container">
-    <section class="card input-card">
-      <label class="field big">
-        <span class="field-label">仕入価格 <small>(円)</small></span>
-        <input id="cost" type="text" inputmode="decimal" placeholder="例: 10900" autocomplete="off">
-      </label>
-
-      <h2 class="section-title">売値</h2>
-
-      <label class="field">
-        <span class="field-label">
-          <span class="badge badge-ebay">eBay</span> <small>USD</small>
-        </span>
-        <input id="sellUSD" type="text" inputmode="decimal" placeholder="例: 1500" autocomplete="off">
-      </label>
-
-      <label class="field">
-        <span class="field-label">
-          <span class="badge badge-ebay-uk">eBay UK</span> <small>GBP</small>
-        </span>
-        <input id="sellGBP" type="text" inputmode="decimal" placeholder="例: 135.99" autocomplete="off">
-      </label>
-
-      <label class="field">
-        <span class="field-label">
-          <span class="badge badge-yahoo">ヤフオク</span> <small>円</small>
-        </span>
-        <input id="sellYahoo" type="text" inputmode="decimal" placeholder="例: 48000" autocomplete="off">
-      </label>
-
-      <label class="field">
-        <span class="field-label">
-          <span class="badge badge-mercari">メルカリ</span> <small>円</small>
-        </span>
-        <input id="sellMercari" type="text" inputmode="decimal" placeholder="例: 37000" autocomplete="off">
-      </label>
-
-      <div class="actions">
-        <button id="clearBtn" type="button" class="btn btn-secondary">クリア</button>
-        <button id="saveBtn" type="button" class="btn btn-primary">📥 履歴に保存</button>
-      </div>
-    </section>
-
-    <section id="results" class="results" aria-live="polite"></section>
-
-    <p class="hint">為替レートや手数料は <a href="settings.html">⚙️ 設定</a> から変更できます。</p>
-  </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/profit.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/main.js"></script>
-  <script>
-    if ("serviceWorker" in navigator) {
-      window.addEventListener("load", () => {
-        navigator.serviceWorker.register("sw.js").catch(() => {});
-      });
-    }
-  </script>
-</body>
-</html>
+<header class="app-header"><a class="brand" href="index.html"><span class="brand-symbol" aria-hidden="true">◎</span><span>カメラ仕入れ <b>利益計算</b></span></a><nav class="nav" aria-label="メニュー"><a class="nav-link" href="history.html">履歴</a><a class="nav-link" href="settings.html">設定</a></nav></header>
+<main class="container calculator">
+  <div class="intro"><p class="eyebrow">CAMERA RESALE / PROFIT ESTIMATE</p><h1>仕入れる前に、<br class="mobile-break">利益を確かめる。</h1><p>仕入価格と各販路の販売価格を入力して、eBay・ヤフオク・メルカリの利益を比較。</p></div>
+  <div class="workspace">
+    <div class="input-column">
+      <section class="card input-card" aria-labelledby="inputHeading">
+        <div class="card-heading"><h2 id="inputHeading">価格を入力</h2><span class="tag">入力した販路を自動計算</span></div>
+        <label class="field big"><span class="field-label">仕入価格 <small>円</small></span><input id="cost" type="text" inputmode="decimal" placeholder="例：10,000" autocomplete="off"></label>
+        <label class="field big"><span class="field-label">eBay US 商品販売価格 <small>USD・送料を含めない</small></span><input id="sellUSD" type="text" inputmode="decimal" placeholder="例：200" autocomplete="off"></label>
+        <div class="domestic-inputs"><label class="field"><span class="field-label">ヤフオク販売価格 <small>円</small></span><input id="sellYahoo" type="text" inputmode="decimal" placeholder="例：30,000" autocomplete="off"></label><label class="field"><span class="field-label">メルカリ販売価格 <small>円</small></span><input id="sellMercari" type="text" inputmode="decimal" placeholder="例：30,000" autocomplete="off"></label></div>
+        <form id="domesticSettings" novalidate><p class="domestic-caption">国内の販売手数料は両方 <strong>10%</strong>。発送送料はそれぞれ設定できます。</p><div class="domestic-inputs"><label class="field"><span class="field-label">ヤフオクの国内送料 <small>円・出品者負担</small></span><input id="domesticYahooShip" name="domesticYahooShip" type="text" inputmode="decimal" autocomplete="off"></label><label class="field"><span class="field-label">メルカリの国内送料 <small>円・出品者負担</small></span><input id="domesticMercariShip" name="domesticMercariShip" type="text" inputmode="decimal" autocomplete="off"></label></div><p id="domesticSettingsError" class="error-text" role="status"></p><p class="field-note">送料の負担がない場合は0円。変更した送料はこの端末に保存されます。</p></form>
+        <div id="assumptionSummary" class="assumption-summary"></div>
+        <div class="actions"><button id="clearBtn" type="button" class="btn btn-secondary">入力をクリア</button><button id="saveBtn" type="button" class="btn btn-primary">履歴に保存</button></div>
+      </section>
+      <details class="card conditions" id="conditions"><summary><span>計算条件を変更</span><small>送料・原産国・為替・手数料</small></summary><p class="field-note">条件は入力と同時に端末へ保存します。商品ごとに原産国・分類を確認してください。</p><form id="quickSettings" novalidate></form><p id="settingsError" class="error-text" role="status"></p></details>
+      <details class="card other-markets"><summary>eBay UKも比較する</summary><p class="field-note">UKは従来の計算式です。追加関税等は含みません。</p><label class="field"><span class="field-label">eBay UK 商品販売価格 <small>GBP</small></span><input id="sellGBP" type="text" inputmode="decimal" placeholder="例：135.99" autocomplete="off"></label></details>
+    </div>
+    <div class="result-column"><section id="usResult" class="card us-result" aria-live="polite" aria-atomic="true"></section><section id="domesticResults" aria-label="国内の予想利益" aria-live="polite"></section><section id="results" class="results" aria-label="販路比較" aria-live="polite"></section></div>
+  </div>
+  <aside class="notice"><strong>試算に使う条件を確認してください</strong><p>初期の輸送費4,500円・為替150円・手数料率は計算例です。税率や配送料金の自動更新はありません。購入者の売上税は初期0%、広告料率は初期0%で試算します。返品・月額費用などは含みません。</p></aside>
+  <details class="reference"><summary>計算方法・データの根拠</summary><p>ヤフオク・メルカリの予想利益 ＝ 販売価格−販売価格×10%−仕入価格−各販路の国内送料。送料は出品者が負担する実費を入力してください。</p><p>USの予想利益 ＝（商品代＋受取送料−eBay等の販売手数料）×実質受取レート−仕入価格−実輸送費−DDP費用−その他原価。</p><p>自動送料 ＝ 輸送費のドル換算＋関税・DDP手数料＋予備費。予備費は受取送料への加算だけに使います。</p><p>課税価格は商品販売価格を基本とする通常例です。eBayの送料欄全額が税関評価上の控除になるとは限りません。特殊用途・適用除外・個別の通関条件は別途確認してください。</p><p>DDPの2.1%は元払い手数料も含めた概算です。最終の請求対象範囲は配送会社へ確認してください。正式通関では1,500円とMPF等を計上します。</p><p>登録料金版：2026-11-04（基本運賃は登録参考値）。関税設定の確認日：2026-10-24。説明・改定案内照合：2026-11-17。</p><p><a href="https://www.ebay.co.jp/tariffs" target="_blank" rel="noopener">eBay 関税案内</a> / <a href="https://www.ebay.co.jp/business-fee" target="_blank" rel="noopener">eBay 販売手数料</a> / <a href="https://www.orangeconnex.jp/newsDetail?id=1210645130311110656&amp;type=1" target="_blank" rel="noopener">SpeedPAK 通関費用の改定</a> / <a href="https://mydhl.express.dhl/jp/ja/ship/surcharges.html" target="_blank" rel="noopener">DHL 燃油率</a></p></details>
+  <footer class="page-footer">CAMERA PROFIT CALCULATOR <span>米国DDP・国内10%対応 / v3</span></footer>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="js/vendor/decimal.js"></script><script src="js/shipping-data.js"></script><script src="js/profit.js"></script><script src="js/storage.js"></script><script src="js/forms.js"></script><script src="js/main.js"></script>
+<script>if(location.protocol!=="file:"&&"serviceWorker" in navigator){window.addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
+</body></html>

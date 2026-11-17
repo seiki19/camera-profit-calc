@@ -1,119 +1,17 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#0f172a">
-  <link rel="manifest" href="manifest.json">
-  <link rel="icon" href="icons/icon-192.png">
-  <link rel="apple-touch-icon" href="icons/icon-192.png">
-  <link rel="stylesheet" href="css/style.css">
-  <title>設定 | 利益計算</title>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#153c35">
+  <link rel="manifest" href="manifest.json"><link rel="icon" href="icons/icon-192.png"><link rel="stylesheet" href="css/style.css"><title>計算条件の設定｜利益計算</title>
 </head>
 <body>
-  <header class="app-header">
-    <a href="index.html" class="nav-link back" aria-label="戻る">←</a>
-    <h1>⚙️ 設定</h1>
-    <span class="nav-link" aria-hidden="true"></span>
-  </header>
-
-  <main class="container">
-    <form id="settingsForm" class="card">
-      <details class="group" open>
-        <summary>💱 為替レート</summary>
-        <label class="field">
-          <span class="field-label">1 ドル = <small>円</small></span>
-          <input type="text" inputmode="decimal" name="usdRate" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">1 ポンド = <small>円</small></span>
-          <input type="text" inputmode="decimal" name="gbpRate" autocomplete="off">
-        </label>
-      </details>
-
-      <details class="group">
-        <summary>📦 送料</summary>
-        <label class="field">
-          <span class="field-label">ヤフオク・メルカリ送料 <small>円</small></span>
-          <input type="text" inputmode="decimal" name="yahooShip" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">eBay 国際送料 <small>円</small></span>
-          <input type="text" inputmode="decimal" name="ebayIntlShip" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">eBay US 送料レート <small>USD</small></span>
-          <input type="text" inputmode="decimal" name="ebayUsShipRate" autocomplete="off">
-        </label>
-      </details>
-
-      <details class="group">
-        <summary>🛒 eBay (US) 手数料</summary>
-        <label class="field">
-          <span class="field-label">PayPal 料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="payPalRateUS" data-percent autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">PayPal 固定費 <small>USD</small></span>
-          <input type="text" inputmode="decimal" name="payPalFixUS" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">出品手数料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="listingRate" data-percent autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">出品固定費 <small>USD</small></span>
-          <input type="text" inputmode="decimal" name="listingFix" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">為替手数料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="fxFeeUS" data-percent autocomplete="off">
-        </label>
-      </details>
-
-      <details class="group">
-        <summary>🇬🇧 eBay UK 手数料</summary>
-        <label class="field">
-          <span class="field-label">PayPal 料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="payPalRateUK" data-percent autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">PayPal 固定費 <small>GBP</small></span>
-          <input type="text" inputmode="decimal" name="payPalFixUK" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">為替手数料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="fxFeeUK" data-percent autocomplete="off">
-        </label>
-      </details>
-
-      <details class="group">
-        <summary>🏷️ ヤフオク / メルカリ</summary>
-        <label class="field">
-          <span class="field-label">ヤフオク手数料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="yahooFeeRate" data-percent autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">ヤフオク加算 <small>円</small></span>
-          <input type="text" inputmode="decimal" name="yahooAddon" autocomplete="off">
-        </label>
-        <label class="field">
-          <span class="field-label">メルカリ手数料率 <small>%</small></span>
-          <input type="text" inputmode="decimal" name="mercariFeeRate" data-percent autocomplete="off">
-        </label>
-      </details>
-
-      <div class="actions">
-        <button type="button" id="resetBtn" class="btn btn-secondary">既定値に戻す</button>
-        <button type="submit" class="btn btn-primary">💾 保存</button>
-      </div>
-    </form>
+  <header class="app-header"><a href="index.html" class="nav-link">← 計算へ</a><h1>計算条件の設定</h1><a href="history.html" class="nav-link">履歴</a></header>
+  <main class="container settings-page">
+    <div class="intro"><p class="eyebrow">CALCULATION SETTINGS</p><h2>いつもの条件を保存。</h2><p>ご自身の契約・商品・配送条件に合わせて変更してください。国内の販売手数料は両方10%固定です。</p></div>
+    <section class="card"><form id="settingsForm" novalidate></form><p id="settingsError" class="error-text" role="alert"></p><div class="actions"><button type="button" id="resetBtn" class="btn btn-secondary">参考初期値に戻す</button><button type="submit" form="settingsForm" class="btn btn-primary">設定を保存</button></div></section>
+    <p class="field-note">原産国・商品分類・梱包条件は商品ごとに確認してください。UKは従来の式、ヤフオク・メルカリは販売価格から手数料10%・仕入価格・個別送料を引く式で計算します。設定はこのブラウザ内だけに保存されます。</p>
   </main>
-
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
-
-  <script src="js/profit.js"></script>
-  <script src="js/storage.js"></script>
-  <script src="js/settings.js"></script>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="js/vendor/decimal.js"></script><script src="js/shipping-data.js"></script><script src="js/profit.js"></script><script src="js/storage.js"></script><script src="js/forms.js"></script><script src="js/settings.js"></script>
 </body>
 </html>

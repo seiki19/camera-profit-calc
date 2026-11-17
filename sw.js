@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "profit-calc-v1";
+const CACHE = "profit-calc-v3-domestic-20261117";
 const ASSETS = [
   "./",
   "./index.html",
@@ -8,6 +8,9 @@ const ASSETS = [
   "./history.html",
   "./css/style.css",
   "./js/profit.js",
+  "./js/vendor/decimal.js",
+  "./js/shipping-data.js",
+  "./js/forms.js",
   "./js/storage.js",
   "./js/main.js",
   "./js/settings.js",
@@ -24,7 +27,7 @@ self.addEventListener("install", (e) => {
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys().then((keys) =>
-      Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))
+      Promise.all(keys.filter((k) => k.startsWith('profit-calc-') && k !== CACHE).map((k) => caches.delete(k)))
     ).then(() => self.clients.claim())
   );
 });
